@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>MASTER26 - Tudo Pronto!</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #4f46e5;    /* Azul moderno e amigável */
+            --secondary: #eef2ff;  /* Fundo suave */
+            --text: #1e293b;
+            --success: #10b981;
+        }
+
+        /* Bloqueio de rolagem e centralização */
+        html, body {
+            height: 100%;
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+            background: linear-gradient(135deg, #f5f7ff 0%, #e0e7ff 100%);
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .card {
+            background: white;
+            width: 90%;
+            max-width: 380px;
+            padding: 35px 25px;
+            border-radius: 30px;
+            text-align: center;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.8);
+        }
+
+        .brand {
+            font-weight: 800;
+            color: var(--primary);
+            font-size: 1.2rem;
+            letter-spacing: 1px;
+            margin-bottom: 10px;
+        }
+
+        .emoji {
+            font-size: 45px;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        h1 {
+            color: var(--text);
+            font-size: 1.6rem;
+            margin: 0 0 10px 0;
+        }
+
+        p {
+            color: #64748b;
+            font-size: 0.9rem;
+            margin-bottom: 25px;
+        }
+
+        /* Janela de Instrução Amigável */
+        .step-box {
+            background-color: var(--secondary);
+            border-radius: 20px;
+            padding: 18px;
+            margin-bottom: 25px;
+            border: 2px solid #d0d7f7;
+        }
+
+        .step-label {
+            font-size: 0.75rem;
+            font-weight: 800;
+            color: var(--primary);
+            text-transform: uppercase;
+            display: block;
+            margin-bottom: 8px;
+        }
+
+        .step-text {
+            color: var(--text);
+            font-size: 0.95rem;
+            font-weight: 500;
+            line-height: 1.4;
+            margin: 0;
+        }
+
+        /* Área do Código */
+        .code-display {
+            border: 2px solid #e2e8f0;
+            border-radius: 16px;
+            padding: 12px;
+            margin-bottom: 15px;
+            background: #fff;
+        }
+
+        #master-key {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--text);
+            letter-spacing: 2px;
+            display: block;
+            margin-bottom: 10px;
+        }
+
+        .copy-btn {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            width: 100%;
+            padding: 16px;
+            border-radius: 14px;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 20px rgba(79, 70, 229, 0.2);
+        }
+
+        .copy-btn:active {
+            transform: scale(0.96);
+        }
+
+        .footer-text {
+            font-size: 0.8rem;
+            color: #94a3b8;
+            margin-top: 20px;
+            font-weight: 500;
+        }
+
+        /* Aviso de sucesso flutuante */
+        #toast {
+            position: fixed;
+            bottom: 30px;
+            background: var(--success);
+            color: white;
+            padding: 12px 25px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            box-shadow: 0 10px 15px rgba(16, 185, 129, 0.2);
+            display: none;
+            z-index: 100;
+        }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <span class="brand">MASTER26</span>
+    <span class="emoji">🎉</span>
+    <h1>Tudo Pronto!</h1>
+    <p>Sua compra foi finalizada com sucesso.</p>
+
+    <div class="step-box">
+        <span class="step-label">Próximo Passo:</span>
+        <p class="step-text">
+            <strong>COPIE</strong> a chave abaixo e <strong>COLE</strong> no campo de ativação.
+        </p>
+    </div>
+
+    <div class="code-display">
+        <span id="master-key">MASTER26</span>
+        <button class="copy-btn" onclick="copyCode()">COPIAR CÓDIGO</button>
+    </div>
+
+    <div class="footer-text">
+        Guarde seu código com carinho. <br> Ele é o seu acesso VIP.
+    </div>
+</div>
+
+<div id="toast">Copiado para a área de transferência!</div>
+
+<script>
+    function copyCode() {
+        const key = document.getElementById('master-key').innerText;
+        const btn = document.querySelector('.copy-btn');
+        const toast = document.getElementById('toast');
+
+        navigator.clipboard.writeText(key).then(() => {
+            // Feedback no botão
+            btn.style.backgroundColor = '#10b981';
+            btn.innerText = 'COPIADO!';
+            
+            // Feedback no Toast
+            toast.style.display = 'block';
+
+            setTimeout(() => {
+                btn.style.backgroundColor = '#4f46e5';
+                btn.innerText = 'COPIAR CÓDIGO';
+                toast.style.display = 'none';
+            }, 2500);
+        });
+    }
+</script>
+
+</body>
+</html>
